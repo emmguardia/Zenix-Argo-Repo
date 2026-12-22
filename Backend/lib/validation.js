@@ -125,3 +125,10 @@ export function getClientIp(req) {
 export function isHoneypotTriggered(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
+
+/**
+ * Un nom qui contient un lien ou une adresse sert à faire passer du spam dans
+ * l'accusé de réception, envoyé à une adresse que n'importe qui peut saisir.
+ */
+export const isPlainName = (name) => typeof name === 'string' && name.length <= 100
+  && !/[/:<>@\r\n]|\.\p{L}{2,}(\s|$)/u.test(name);

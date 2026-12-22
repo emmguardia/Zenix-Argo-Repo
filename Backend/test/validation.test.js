@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import {
   isValidEmail,
+  isPlainName,
   getProjectLabel,
   getTimelineLabel,
   projectLabels,
@@ -22,6 +23,19 @@ describe('validation', () => {
       assert.strictEqual(isValidEmail('no-at'), false);
       assert.strictEqual(isValidEmail('@nodomain.com'), false);
       assert.strictEqual(isValidEmail(null), false);
+    });
+  });
+
+  describe('isPlainName', () => {
+    it('accepte les vrais noms', () => {
+      for (const n of ['Enzo', 'Jean-Pierre Dupont', "Zoé O'Brien", 'M. Martin', 'SARL Durand & Fils']) {
+        assert.strictEqual(isPlainName(n), true, n);
+      }
+    });
+    it('refuse un lien, une adresse ou un saut de ligne', () => {
+      for (const n of ['Gagnez sur https://x.fr', 'va sur arnaque.com', 'a@b.fr', 'A\nBcc: x', 'x'.repeat(101), null]) {
+        assert.strictEqual(isPlainName(n), false, String(n));
+      }
     });
   });
 

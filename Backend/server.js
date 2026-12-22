@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { isValidEmail, getProjectLabel, getTimelineLabel, createRateLimiter, isHoneypotTriggered, getClientIp } from './lib/validation.js';
+import { isValidEmail, isPlainName, getProjectLabel, getTimelineLabel, createRateLimiter, isHoneypotTriggered, getClientIp } from './lib/validation.js';
 import { notifierCerveau } from './lib/cerveau.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -153,9 +153,12 @@ app.post('/api/send-contact', async (req, res) => {
 
     await sendEmailToService('admin-notification', ADMIN_EMAIL, 'Enzo', adminVariables);
 
-    await sendEmailToService('contact', from_email, from_name, {
-      message: 'Votre demande a bien été reçue.'
-    });
+    // La demande arrive toujours ; seul l'accusé de réception est retenu si le nom est suspect.
+    if (isPlainName(from_name)) {
+      await sendEmailToService('contact', from_email, from_name, {
+        message: 'Votre demande a bien été reçue.'
+      });
+    }
 
     // Sans attendre : un cerveau injoignable ne doit ni ralentir ni faire échouer le formulaire.
     notifierCerveau(CERVEAU_WEBHOOK_URL, CERVEAU_WEBHOOK_SECRET, {
