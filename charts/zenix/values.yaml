@@ -10,7 +10,7 @@ imagePullSecrets:
 
 # Backend (Node)
 backend:
-  image: ghcr.io/emmguardia/zenix-backend@sha256:976a32a448b5ff0aaf16d44f05ead906ffaa0e03e9a569e6c4727445a3154faa
+  image: ghcr.io/emmguardia/zenix-backend@sha256:436fe0c258b4db2dbc3850f72ec6436efd2025f0823bf1f5f6e6afdfa84fbe1d
   imagePullPolicy: IfNotPresent
   replicas: 2
   port: 3000
@@ -40,7 +40,7 @@ backend:
 
 # Frontend (nginx)
 frontend:
-  image: ghcr.io/emmguardia/zenix-front@sha256:e71843cc7b264caf08e017d14138588769bf18c993f8f823fcc8f07b0d92b1f3
+  image: ghcr.io/emmguardia/zenix-front@sha256:25a5ac10c4e18fa5f702ce243164a627f92fc4716fa82b14ebd08b08e47bc420
   imagePullPolicy: Always
   replicas: 2
   serviceType: NodePort
