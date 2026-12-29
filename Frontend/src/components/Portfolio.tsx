@@ -24,21 +24,21 @@ interface Project {
  */
 const projects: Project[] = [
   {
-    title: 'ÉduSport Connect',
-    client: 'Association, Mâcon',
+    title: 'Le Clos de la Reine',
+    client: 'Accessoires pour chiens faits main',
     description:
-      "Site d'une association qui accompagne les jeunes par le sport, l'éducation et le numérique, en Europe et en Afrique. L'équipe publie ses événements et suit ses candidatures de bénévoles en autonomie, sans intervention technique.",
+      "Boutique de colliers, laisses et harnais faits main en France. L'accueil met en avant la nouvelle collection et les modèles les plus aimés, et chaque produit se choisit par couleur et par taille.",
     capabilities: [
-      'Agenda des événements',
-      'Candidatures bénévoles',
-      'Espace partenaires',
-      'Back-office autonome',
-      'Plusieurs administrateurs',
-      'FAQ'
+      'Catalogue et collections',
+      'Panier et favoris',
+      'Guide des tailles',
+      'Codes promotionnels',
+      'Facturation automatique',
+      'Galerie photo'
     ],
-    image: '/images/edusport-connect.webp',
-    category: 'Site associatif',
-    url: 'https://edusportconnect.fr/'
+    image: '/images/clos-de-la-reine.webp',
+    category: 'Boutique en ligne',
+    url: 'https://leclosdelareine.com/'
   },
   {
     title: 'Domaine des Rêves Bleus',
@@ -53,28 +53,26 @@ const projects: Project[] = [
       'Gestion du catalogue',
       'Protection anti-intrusion'
     ],
-    image: '/images/domainedesrevesbleus.webp',
+    image: '/images/domaine-des-reves-bleus.webp',
     category: 'Boutique en ligne',
     url: 'https://domainedesrevesbleus.eu/'
   },
   {
-    title: 'Le Clos de la Reine',
-    client: 'Accessoires pour chiens sur mesure',
+    title: 'Cyris',
+    client: 'Association étudiante tech, Lyon',
     description:
-      'Boutique de colliers, laisses et harnais fabriqués sur mesure. Le client compose sa demande, reçoit une proposition de prix, puis sa facture est générée automatiquement.',
+      "Site d'une association d'étudiants en informatique : présentation, cours et projets, équipe et adhésion. Les membres se connectent avec leur compte Google et le contenu se gère depuis une administration.",
     capabilities: [
-      'Catalogue et collections',
-      'Panier et favoris',
-      'Codes promotionnels',
-      'Demandes sur mesure',
-      'Facturation automatique',
-      'Galerie photo'
+      'Cours et projets',
+      'Connexion des membres',
+      'Thème clair ou sombre',
+      'Formulaire de contact',
+      'Administration',
+      'FAQ'
     ],
-    image: '/images/vente-produits-chien.webp',
-    category: 'Boutique en ligne',
-    // Domaine de production (chart Helm du projet). L'ancien lien pointait vers
-    // un sous-domaine zenixweb.fr qui ne résout plus.
-    url: 'https://leclosdelareine.com/'
+    image: '/images/cyris.webp',
+    category: 'Site associatif',
+    url: 'https://cyris.zenixweb.fr/'
   },
   {
     title: 'Club Quisine',
@@ -88,8 +86,8 @@ const projects: Project[] = [
       'Espace membre',
       'Publication autonome'
     ],
-    image: '/images/club-quisine.webp',
-    category: 'Site vitrine',
+    image: '/images/quisine.webp',
+    category: 'Site associatif',
     url: 'https://quisine.zenixweb.fr/'
   }
 ];
