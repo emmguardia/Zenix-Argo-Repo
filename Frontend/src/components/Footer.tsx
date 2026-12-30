@@ -1,6 +1,7 @@
 import { MapPin, Mail, Linkedin, Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '../utils/analytics';
+import { TOURISM_OFFICE } from '../config/partnership';
 const Footer = () => {
   return (
     <footer className="bg-ink-950 text-white py-12">
@@ -56,6 +57,18 @@ const Footer = () => {
                     local le plus lourd du site. Il affichait « Lyon, France »,
                     ce que contredisaient les documents légaux. */}
                 <span>Saint-Georges-de-Reneins, 69830</span>
+              </p>
+              <p className="text-ink-400">
+                Partenaire de l’
+                <a
+                  href={TOURISM_OFFICE.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline underline-offset-4 hover:text-white transition-colors"
+                  onClick={() => trackEvent('partner_click', { partner: 'office_tourisme_beaujolais', source: 'footer' })}
+                >
+                  {TOURISM_OFFICE.name}
+                </a>
               </p>
             </div>
           </div>

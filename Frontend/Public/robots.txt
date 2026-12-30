@@ -13,8 +13,7 @@
 #      dans la liste), seules les réponses génératives le sont.
 #   2. Le fichier servi contient alors DEUX groupes `User-agent: *`, celui de
 #      Cloudflare puis celui-ci. La RFC 9309 (§2.2.1) impose de fusionner les
-#      groupes visant le même agent, et Google le fait : le
-#      `Disallow: /confirmation` ci-dessous s'applique bien.
+#      groupes visant le même agent, et Google le fait.
 #   3. La ligne `Content-Signal:` ajoutée par Cloudflare n'est pas une
 #      directive robots.txt standard. Google l'ignore sans conséquence, mais
 #      Lighthouse la signale en « Unknown directive » et retire des points au
@@ -27,9 +26,7 @@
 User-agent: *
 Allow: /
 
-# Page de confirmation : aucun intérêt dans les résultats de recherche, et
-# atteignable uniquement après envoi du formulaire. Elle porte déjà une balise
-# noindex ; cette règle évite en plus de la faire explorer.
-Disallow: /confirmation
+# Pas de Disallow sur /confirmation : la page porte un noindex, que Google ne
+# peut lire que s'il a le droit de l'ouvrir.
 
 Sitemap: https://zenixweb.fr/sitemap.xml

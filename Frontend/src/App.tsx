@@ -10,6 +10,7 @@ import { trackEvent } from './utils/analytics';
 const Hero = lazy(() => import('./components/Hero'));
 const AboutMe = lazy(() => import('./components/AboutMe'));
 const Portfolio = lazy(() => import('./components/Portfolio'));
+const TourismPartner = lazy(() => import('./components/TourismPartner'));
 const HomeCta = lazy(() => import('./components/HomeCta'));
 const LandingExplanation = lazy(() => import('./components/LandingExplanation'));
 const PreDevisQuestions = lazy(() => import('./components/PreDevisQuestions'));
@@ -37,7 +38,8 @@ const NotFound = lazy(() => import('./components/NotFound'));
  */
 const PAGE_CONTENT: Record<string, ReactNode> = {
   // Enchaînement de la page d'accueil : la promesse (Hero) → la PREUVE
-  // (Portfolio) → qui la tient (AboutMe) → l'action (HomeCta).
+  // (Portfolio) → qui la tient (AboutMe) → l'ancrage local (TourismPartner) →
+  // l'action (HomeCta).
   //
   // Le portfolio est remonté juste après le hero. Il arrivait en quatrième
   // position, après deux sections de texte : un visiteur qui veut savoir si on
@@ -53,6 +55,7 @@ const PAGE_CONTENT: Record<string, ReactNode> = {
       <Hero />
       <Portfolio />
       <AboutMe />
+      <TourismPartner />
       <HomeCta />
     </>
   ),
