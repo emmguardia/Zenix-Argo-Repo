@@ -40,8 +40,8 @@ backend:
 
 # Frontend (nginx)
 frontend:
-  image: ghcr.io/emmguardia/zenix-front@sha256:25a5ac10c4e18fa5f702ce243164a627f92fc4716fa82b14ebd08b08e47bc420
-  imagePullPolicy: Always
+  image: ghcr.io/emmguardia/zenix-front:l1231
+  imagePullPolicy: IfNotPresent
   replicas: 2
   serviceType: NodePort
   # Port exposé par le Service (inchangé : l'IngressRoute pointe dessus).
